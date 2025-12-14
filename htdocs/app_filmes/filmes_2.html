@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Title</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+      integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+      crossorigin="anonymous"
+    />
+    <script src="xmltojson.js"></script>
+    <script>
+      function getFilmes() {
+        let xmlHttp = new XMLHttpRequest();
+        // xmlHttp.open("GET", "http://localhost/app_filmes/filmes.xml");
+        // xmlHttp.open("GET", "filmes.xml");
+        xmlHttp.open("GET", "filmes.json");
+
+        xmlHttp.onreadystatechange = () => {
+          if (xmlHttp.readyState == 4 && xmlHttp.status == 200) {
+            let JSONFilmes = xmlHttp.responseText;
+            // console.log(JSONFilmes);
+
+            let objJSONFillmes = JSON.parse(JSONFilmes);
+            // console.log(objJSONFillmes);
+
+            if (!document.getElementById("rowFilmes")) {
+              for (let i in objJSONFillmes.filmes) {
+                let item = objJSONFillmes.filmes[i];
+                // console.log(item);
+
+                let row = document.createElement("row");
+                row.className = "row";
+                row.id = "rowFilmes";
+
+                let col = document.createElement("col");
+                col.className = "col";
+
+                let p1 = document.createElement("p");
+                p1.innerHTML = "<strong>Titlo: </strong> " + item["titulo"];
+
+                let genero = "";
+                for (let g in item.generos) {
+                  if (genero) genero += ", ";
+                  genero += item.generos[g].genero;
+                }
+
+                let p2 = document.createElement("p");
+                p2.innerHTML = "<strong>Gênero: </strong>" + genero;
+
+                let p3 = document.createElement("p");
+                p3.innerHTML = "<strong>Resumo: </strong>" + item.resumo;
+
+                let elenco = "";
+                for (let e in item.elenco) {
+                  if (elenco) elenco += ", ";
+                  elenco += item.elenco[e].ator;
+                }
+
+                let p4 = document.createElement("p");
+                p4.innerHTML = "<strong>Elenco: </strong>" + elenco;
+
+                let p5 = document.createElement("p");
+                p5.innerHTML =
+                  "<strong>Data de lançamento: </strong>" +
+                  item.dataLancamento.data +
+                  " " +
+                  "(" +
+                  item.dataLancamento.pais +
+                  ")";
+
+                let hr = document.createElement("hr");
+
+                row.appendChild(col);
+                col.appendChild(p1);
+                col.appendChild(p2);
+                col.appendChild(p3);
+                col.appendChild(p4);
+                col.appendChild(p5);
+                col.appendChild(hr);
+
+                document.getElementById("lista").appendChild(row);
+              }
+            }
+          }
+
+          if (xmlHttp.readyState == 4 && xmlHttp.status == 404) {
+            let xmlFilmes = "Não houve resultados.";
+          }
+        };
+
+        xmlHttp.send();
+      }
+    </script>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-dark bg-dark mb-4">
+      <div class="container">
+        <div class="navbar-brand mb-0 h1">
+          <h3>Catálogo de filmes</h3>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container" id="lista">
+      <div class="row">
+        <div class="col">
+          <button class="button btn-dark mb-4" onclick="getFilmes()">
+            Listar filmes
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script
+      src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+      integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
+      integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
+      integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        a{
+            text-decoration: none;
+        }
+
+       body{
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+       }
+
+       img.natureza{
+        width: 100%;
+       }
+     
+        #principal{
+            width: 900px;    
+            margin: o auto;
+            background: rgb(211, 211, 211);  
+            min-width: 720px ; 
+
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td{
+            border: 1px solid black;
+        }
+
+        th{
+            text-transform: uppercase;
+            font-size: 90%;
+            letter-spacing: 0.3px;
+        }
+
+        tr:hover{
+            background: black;
+            color: white;
+        }
+
+        .numero{
+            text-align: right;
+        }
+
+        fieldset{
+            padding: 5px;
+
+        }
+        label{
+            display: block;
+            cursor: pointer;
+        }
+
+        input[type="text"]{
+            width: 20em;
+            
+        }
+        #topo{
+
+           text-align: center;
+            height: 100px;
+            color: white;
+            background: lightslategray;
+            padding: 20px;
+            margin-bottom: 20px;
+            
+
+        }
+
+        #navegação{
+            text-align: center;
+            width: 15%;
+            margin: 0;
+            padding: 0;
+            color: black;
+            background: lightgrey;
+            float: left;
+            
+        }
+    
+        #navegação ul{
+            margin: 0;
+            padding: 0;
+            
+        }
+
+        #navegação li{  
+            list-style: none; 
+                     
+            
+                        
+        }
+        #navegação a{
+           
+          
+            line-height: 50px;
+            text-decoration: none;
+            font-size: 1em;
+            
+
+            line-height: 2em;
+            
+        }
+
+        #navegação a:hover{
+            background: black;
+            color: white;
+            
+        }
+        
+        #navegação li:hover{
+            background: black;
+            color: white;
+        }
+
+        #conteudo{
+            width: 78%;
+            margin-bottom: 10px;
+            margin-left: 10px;
+            margin-right: 10px;
+            padding: 20px;
+            color: black;
+            background: white;
+            /* background: white url(img/coluna.png) repeat-y right; */
+            float: right;
+
+
+        }
+
+        #rodape{
+            text-align: center;
+            height: 50px;
+            color: white;
+            background: black;
+            padding: 40px;
+            clear: both;
+        }
+    </style>
+
+</head>
+
+
+<body>
+    <div id="principal">
+        <div id="topo">
+            <h1>Titulo</h1>
+
+    </div>
+    <div id="conteudo">
+
+        <h2>Titulo</h2>
+        <h4>Autor</h4>
+        <img class="natureza" src="img/natureza.jpg" alt="">
+        <p> Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+
+        </p>
+        <p> Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+
+        </p>
+        <p> Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+
+        </p>
+        <p> Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+
+        </p>
+
+        <table>
+            <tr>
+                <th>Codigo</th>
+                <th>Produto</th>
+                <th>Preço</th>
+            </tr>
+            <tr>
+                <td>001</td>
+                <td>Produto 2</td>
+                <td class="numero">R$ 999,99</td>
+            </tr>
+            <tr>
+                <td>002</td>
+                <td>Produto 3</td>
+                <td class="numero">R$ 999,99</td>
+            </tr>
+            <tr>
+                <td>003</td>
+                <td>Produto 4</td>
+                <td class="numero">R$ 999,99</td>
+            </tr>
+            <tr>
+                <td>004</td>
+                <td>Produto 1</td>
+                <td class="numero">R$ 999,99</td>
+            </tr>
+            
+        <h2>Alterando tabelas</h2>
+        </table>
+
+        <h2>Alterando formulários</h2>
+        <form action="">
+            <fieldset>
+                <legend>Detalhe de Contato</legend>
+
+                <label for="nome">Nome</label>
+                <input type="text" name="nome" id="nome">
+
+                <label for="email">E-mail</label>
+                <input type="text" name="email" id="email">
+
+                <div>
+                    <label for="lembrar">Lembrar</label>
+                    <input type="radio" id="lembrar">
+                </div>
+
+            </fieldset>
+
+            
+
+        </form>
+
+
+
+    </div>
+
+    <div id="navegação">
+
+        <ul>
+            <li><a href=""> Item 1 </a></li>
+            <li><a href=""> Item 2 </a></li>
+            <li><a href=""> Item 3 </a></li>
+            <li><a href=""> Item 4 </a></li>
+
+        </ul>
+
+    </div>
+
+    <div id="rodape"> 
+        <h3>Todos os direitos reservados</h3>
+
+    </div>
+
+    </div>
+   
+    
+</body>
+</html>

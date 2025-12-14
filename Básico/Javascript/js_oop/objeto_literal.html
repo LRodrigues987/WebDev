@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Objeto literal</title>
+  </head>
+  <body>
+    ]
+    <script>
+      //Geralmente objetos literais são objetos únicos dentro da aplicação.
+      let ProdutoLiteral = {
+        produto: "Notebook",
+        preço: 2300,
+        verDescricao: function () {
+          console.log(`O produto ${this.produto} custa ${this.preço}`);
+        },
+      };
+
+      //--------------------------------------------------------------------------------------------------
+      let nome = "Notebook";
+      let preço = 2400;
+      let ProdutoLiteralResumido = {
+        nome,
+        preço,
+        verDescricao() {
+          console.log(`O produto ${this.nome} custa ${this.preço}`);
+        },
+      };
+
+      // Modificando objeto literal
+      ProdutoLiteral.produto = "Smartphone";
+
+      let Pessoa = {
+        nome: "Lalala",
+        sobrenome: "Lululu",
+        mostrarNome: function () {
+          console.log(`${this.nome} ${this.sobrenome}`);
+        },
+      };
+
+      // Criação dinamica
+      // Atribuição de novos atributos
+
+      Pessoa.hobby = "Nadar";
+
+      //Cada objeto literal é único
+
+      let Assinatura = {
+        idCliente: 0o1,
+        descrição: "internet + tv",
+        status() {
+          console.log("conectado");
+        },
+      };
+
+      let y = Assinatura;
+      console.log(y.descrição);
+
+      y.descrição = "internet + telefone";
+      console.log(y.descrição);
+
+      console.log(Pessoa);
+      ProdutoLiteral.verDescricao();
+      ProdutoLiteralResumido.verDescricao();
+
+      //Acho que esse é a melhor forma de se declarar um objeto literal
+      let Cliente = {
+        id: "001",
+        nome: "nome",
+        mostrarNome() {
+          console.log(this.nome);
+        },
+      };
+    </script>
+  </body>
+</html>

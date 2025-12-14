@@ -1,0 +1,14 @@
+O web storage 
+
+
+armazenamento de dados dentro do próprio dados 
+diferente dos coockies(operam do lado do cliente)
+
+
+storage
+
+Local storade 
+Session storado 
+indexdb
+Web Sql 
+Cookie 

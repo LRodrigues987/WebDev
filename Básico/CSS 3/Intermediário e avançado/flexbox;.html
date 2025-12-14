@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="reset.css">
+    <title>Layout Flexivel</title>
+
+    <style>
+        #box{
+            background: lightblue;
+            height: 500px;
+            
+            display: flex;
+            
+
+            /* valores da proprioedade flex */
+            /* flex-direction: row-reverse;
+            flex-wrap: wrap;
+            justify-content: space-around; */
+
+        }
+        .item{
+            width: 100px;
+            height: 100px;
+            background: white;
+            border: 3px solid lightpink;
+            padding: 5px;
+        }
+        .ordem{
+            order: -1;
+        }
+
+        .item1{
+            flex-grow: 1;
+
+        }
+
+    </style>
+</head>
+
+<body>
+    
+    <div id="box">
+        <div class="item item1">1</div>
+        <div class="item">2</div>
+        <div class="item ">3</div>
+        <div class="item ordem">4</div>
+        <!-- <div class="item">5</div> -->
+
+    </div>
+    
+</body>
+</html>

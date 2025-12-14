@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pilar da abstração</title>
+  </head>
+  <body>
+    <script>
+      //entidade
+      class contaBancaria {
+        //caracteristicas
+
+        constructor() {
+          //construirá o objeto com basse em uma classe
+          this.agencia = 1111;
+          this.numeroConta = 1111;
+          this.saldo = 120;
+        }
+
+        //Ações
+
+        depositar(valorDeposito) {
+          this.saldo += valorDeposito;
+        }
+
+        sacar(valorSaque) {
+          this.saldo -= valorSaque;
+        }
+
+        consultarSaldo() {
+          return this.saldo;
+        }
+      } // fim objeto
+
+      //precesso de instanciar o objeto
+      let x = new contaBancaria();
+
+      x.sacar(10);
+      document.write(x.consultarSaldo());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Remove default margin and padding from body */
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Remove default styles from headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: normal;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Remove default styles from links */
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  /* Remove default styles from images */
+  img {
+    border: none;
+    max-width: 100%;
+    height: auto;
+  }
+  
+  /* Remove default styles from lists */
+  ul, ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Remove default styles from tables */
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  
+  /* Remove default styles from forms */
+  form {
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Remove default styles from inputs and textareas */
+  input, textarea {
+    border: none;
+    padding: 0;
+    margin: 0;
+    outline: none;
+  }
+  
+  /* Remove default styles from buttons */
+  button {
+    border: none;
+    padding: 0;
+    margin: 0;
+    outline: none;
+  }

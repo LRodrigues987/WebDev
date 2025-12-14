@@ -1,0 +1,96 @@
+SQL significa structured query language 
+Funciona como uma interface entre aplicações e os dados 
+SGBD fornece uma API para as aplicações para que elas tenham acesso aos dados armazenados no BD 
+
+
+SQL é uma linguagem adotada pelos principais bancos de dados 
+
+DDL = definição de dados 
+DML = inclusão, alteração e apagamento 
+DCL = Controle de dados e quem tem acesso a ele 
+DTL = Linguagem de transação de dados 
+DQL = Linguagem de consulta de dados. 
+
+DDL, DML e DQL são a base para fazer qualquer coisa. 
+
+
+CREATE TABLE tb_cursos ( id_curso int NOT null, imagem_cursos varchar(100) not null, nome_curso char(50) not null, resumo text null, cadastro datetime not null, ativo boolean default true, investimento float(8.2) default 0 );
+
+Diferença entre char e varchar é que o char ele armazena um tamanho fixo, varchar a alocação é dinâmica.
+Usa-se char quando a quantidade de caracteres é conhecida (gênero e UF)
+
+-------------------------RENOMEAR--------------------------------
+
+RENAME TABLE <nome atual> to <nome desejado>;
+
+--------------- INLUINDO, REMOVENDO, ALTERANDO --------------------------
+
+
+
+--------------------------- FILTROS ----------------------------------
+SELECT 
+    * 
+FROM 
+    `tb_alunos` 
+WHERE 
+    condição
+
+
+coluna IN('filto','filtro')
+
+
+Operador LIKE '%alguma coisa' - pesquisa a ocorrencia do que foi determinado 
+
+% = se a esquerda indica a primeira letra, a direita indica todo o restante
+----------------------------
+
+É interessante usar o LIMIT e o OFFSET para paginação de registros
+(OFFSET, LIMIT)
+
+Funções de agregação permitem o calculo aritimético dentro de uma certa tabela como média, valor mínimo, valor máximo.
+(MIN , MAX, AVG, SUM, COUNT(*)  )
+
+
+Consulta com Group by 
+
+SELECT
+	* as <nome da coluna>
+FROM
+	tb_alunos
+GROUP BY 
+	interesse
+
+
+POde ser usado o HAVING 
+
+
+Aó invés de simplesmente deleter um rgistro é interessante estabelecer uma coluna que especifica que aquele registro está ativo ou não, assim para fins históricos aquele registro que não está mais ativo continuará sendo armazenado no banco de dades.
+
+Chave primário e´um identificador único.
+Chave estrangeira é uma referencia a chave primária de outra tabela..
+
+Relacionamente 1 para 1.
+
+    No projeto loja virtual
+
+Baixar o DB designer 
+
+]
+CREATE TABLE tb_descricoes_tecnicas(
+	id_descricao int not null PRIMARY KEY AUTO_INCREMENT,
+    id_produto int not null ,
+    descricao_tecnica text not null,
+    FOREIGN KEY(id_produtos) REFERENCES tb_produtos(id_produto)
+)
+
+
+INSERT INTO tb_imagens(id_produto, url_imagem) VALUES (1,'notebook_1.jpg'),  (1,'notebook_2.jpg'),  (1,'notebook_3.jpg');
+
+
+CREATE TABLE tb_pedidos(
+	id_pedido int not null PRIMARY KEY AUTO_INCREMENT,
+    id_cliente int not null, 
+    FOREIGN KEY(idd_cliente) REFERENCES tb_clientes(id_cliente), 
+    data_hora DATETIME not null DEFAULT CURRENT_TIMESTAMP,
+    
+)

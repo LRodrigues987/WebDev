@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //classe letra amiúscula, instancia letra minuscula
+
+      class Animal {
+        constructor(tamanho, cor) {
+          this.tamanho = tamanho;
+          this.cor = cor;
+        }
+
+        dormir() {
+          console.log("dormiu");
+        }
+      }
+
+      class Dog extends Animal {
+        constructor() {
+          //O super dá acesso ao construtor da classe superior
+
+          super();
+          this.orelhas = "grandes";
+        }
+
+        latir() {
+          console.log("latiu");
+        }
+      }
+
+      class Bird extends Animal {
+        constructor(asas, tamanho, cor) {
+          super(tamanho, cor);
+          this.asas = asas;
+        }
+
+        voar() {
+          console.log("Voou");
+        }
+      }
+
+      class Papagaio extends Bird {
+        constructor(sabeFalar, asas, tamanho, cor) {
+          super(asas, tamanho, cor);
+          this.saveFalar = sabeFalar;
+        }
+      }
+
+      //   let dog = new Dog();
+      //   let bird = new Bird();
+      let papagaio = new Papagaio(true, "grandes", 23, "verde");
+
+      console.log(papagaio);
+    </script>
+  </body>
+</html>

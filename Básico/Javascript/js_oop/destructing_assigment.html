@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Tira valores de dentro de uma estrutura
+      let frutas = ["Abacaxi", "Uva", "Pera", "Mamão"];
+
+      //let [a, b, , c] = frutas //pular um indice
+      let [a, b = "Abacate", c, d, e = "Banana"] = frutas;
+
+      //console.log(a,b,c,d,e)
+      let coisas = [
+        ["Abacaxi", "Uva", "Pera", "Mamão"],
+        ["José", "Maria"],
+      ];
+
+      // Recuperando o valor 'maria'
+      let [, [, n2]] = coisas;
+
+      console.log(n2);
+
+      //Recuperando o valor 'pera'
+      let [[, , p], [, ,]] = coisas;
+      console.log(p);
+
+      //Destructing objeto
+      let produto = {
+        nome: "notebook",
+        preço: 1200,
+        detalhes: {
+          fabricante: "sony",
+          modelo: "vaio",
+        },
+      };
+
+      const {
+        nome: n,
+        preço: x,
+        detalhes: { fabricante: fab },
+        modelo = "Não definido",
+      } = produto;
+      console.log(n, x, fab);
+    </script>
+  </body>
+</html>

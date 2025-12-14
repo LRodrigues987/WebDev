@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <script>
+        
+        // var data = new Date()
+
+        // Adicionar ou remover dias de uma data 
+
+        // document.write(data.toString())
+        // data.setDate(data.getDate() + 1)
+        // document.write("<hr>")
+        // document.write(data.toString())
+        // document.write('<br>')
+        // document.write("<hr>")
+
+        // // Adicionando meses
+        // document.write(data.toString())
+        // data.setMonth(data.getMonth() + 1)
+        // document.write("<hr>")
+        // document.write(data.toString())
+        // document.write('<br>')
+        // document.write("<hr>")
+
+        // //Ano
+
+        // document.write(data.toString())
+        // data.setFullYear(data.getFullYear() + 1)
+        // document.write("<hr>")
+        // document.write(data.toString())
+        // document.write('<br>')
+        // document.write("<hr>")
+
+        var data1 = new Date( 2010, 0, 15 )
+        var data2 = new Date( 2010, 1, 23 )
+
+        document.write(data1.toString())
+        document.write('<br>')
+        document.write(data2.toString())
+
+        document.write(data1.getTime())
+        document.write(data2.getTime())
+        document.write('<br>')
+        document.write('<hr>')
+
+        //Encontrar quantidade de milisegundos entre data 1 e data 2 
+
+        var milisegundos_entre_datas = Math.abs(data1.getTime() - data2.getTime())
+        document.write(milisegundos_entre_datas)
+        document.write('<br>')
+
+        //Quandos milisegundos tem em 1 dias? 
+
+        var milisegundos_por_dia = 1*24*60*60*1009
+        document.write('Um dia tem: ' + milisegundos_por_dia + ' milisegundos')
+        document.write('<br> <hr>')
+
+        var quantidade_de_dias = Math.ceil(milisegundos_entre_datas / milisegundos_por_dia)
+
+        document.write('A diferença entre as duas datas é de : ' + quantidade_de_dias + ' dias.')
+
+
+        
+
+    </script>
+</body>
+</html>

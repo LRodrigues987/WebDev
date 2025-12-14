@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Tratamento de erros com try catch
+      // try,catch, finally, throw
+
+      var video = Array();
+      video[1] = Array();
+      video[1]["name"] = "FMA";
+      video[1]["categoria"] = "animus";
+
+      function getVideo(video) {
+        try {
+          console.log(video[0]["name"]);
+        } catch (error) {
+          console.log("isso é um erro");
+          throw new Error("Não foi possivel encontrar");
+        } finally {
+          console.log("sempre para aqui ");
+        }
+      }
+
+      getVideo(video);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navegação Horizontal</title>
+
+    <style>
+
+        /* Barra de navegação Horizontal */
+        
+        ul#navegação{
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            width: 720px;
+            background: #159cbe url(img/fundo-horizontal.png) repeat-x ;
+            float: left;
+            
+        }
+
+        ul#navegação li{
+            float: left;
+        }
+
+        ul#navegação a{
+            display: block;
+            padding: 0 2em;
+            line-height: 2em;
+            text-decoration: none;
+            color: white;
+
+            background: url(img/divisor.png) repeat-y;
+
+        }   
+
+        ul#navegação a:hover, .selecionado {
+            color: #085662 ;
+            background: #44cade ;
+        }
+        
+        .primeiro a{
+            background: none;
+        }
+
+       
+    </style>
+</head>
+<body>
+
+    <ul id="navegação">
+        <li class="primeiro"><a href="Home">Home</a></li>
+        <li><a href="Home">Serviços</a></li>
+        <li><a href="Home">Notícias</a></li>
+        <li class="selecionado"><a href="Home"> Contatos</a></li>
+        
+    </ul>
+    
+</body>
+</html>

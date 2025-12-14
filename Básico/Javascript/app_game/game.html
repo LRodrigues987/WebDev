@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game</title>
+
+    <style>
+      html {
+        cursor: url(img/mata_mosca.png) 30 30, auto;
+      }
+
+      body {
+        background-image: url(img/bg.jpg);
+        background-repeat: no-repeat;
+        background-size: 100%;
+      }
+
+      .mosquito {
+        width: 75px;
+        height: 75px;
+      }
+      .mosquito2 {
+        width: 90px;
+        height: 90px;
+      }
+      .mosquito3 {
+        width: 69px;
+        height: 60px;
+      }
+      .lado1 {
+        transform: scalex(1);
+      }
+      .lado2 {
+        transform: scalex(-1);
+      }
+
+      .painel {
+        position: absolute;
+        width: 200px;
+        padding: 20px;
+        bottom: 0px;
+        border-top: solid 1px white;
+        background-color: #fff;
+        opacity: 0.7;
+      }
+      .vida {
+        float: left;
+      }
+      .cronometro {
+        float: left;
+        font-size: 2em;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body onresize="ajustarTamanho()">
+    <!-- <img src="img/mosca.png" class="mosquito" /> -->
+    <div class="painel">
+      <div class="vida">
+        <img id="v1" src="img/coracao_cheio.png" alt="" />
+        <img id="v2" src="img/coracao_cheio.png" alt="" />
+        <img id="v3" src="img/coracao_cheio.png" alt="" />
+      </div>
+      <div class="cronometro">
+        Tempo restante: <span id="cronometro"></span>
+      </div>
+    </div>
+
+    <script>
+      var largura = 0;
+      var altura = 0;
+      var vidas = 1;
+      var tempo = 10;
+      var spawn = 1500;
+
+      // Recuperando as informações de nível
+
+      var nivel = window.location.href;
+      nivel = nivel.replace("?", "");
+
+      if (nivel === "normal") {
+        spawn = 1500;
+      } else if (nivel === "dificl") {
+        spawn = 1000;
+      }
+
+      //Cronometro
+      document.getElementById("cronometro").innerHTML = tempo;
+      var cronometro = setInterval(function () {
+        tempo -= 1;
+        if (tempo < 0) {
+          clearInterval(gerarMosquito);
+          clearInterval(cronometro);
+
+          window.location.href = "vitoria.html";
+        } else {
+          document.getElementById("cronometro").innerHTML = tempo;
+        }
+      }, spawn);
+
+      //Definindo a dimensão da tela
+      function ajustarTamanho() {
+        largura = window.innerWidth;
+        altura = window.innerHeight;
+        console.log(altura, largura);
+      }
+      // Gerando a mosca maldita
+      function gerarMosquito() {
+        var pos_x = Math.floor(Math.random() * largura) - 60;
+        var pos_y = Math.floor(Math.random() * altura) - 60;
+
+        pos_x = pos_x < 0 ? 0 : pos_x;
+        pos_y = pos_y < 0 ? 0 : pos_y;
+
+        //veridficando se já existe um mosquito na tela
+
+        if (document.getElementById("mosquito")) {
+          document.getElementById("mosquito").remove();
+          if (vidas > 3) {
+            window.location.href = "game_over.html";
+          } else {
+            document.getElementById("v" + vidas).src = "img/coracao_vazio.png";
+            vidas++;
+          }
+        }
+
+        // Criando elemnetos e acessando as propriedades style
+        var mosquito = document.createElement("img");
+        mosquito.src = "img/mosca.png";
+        mosquito.className = tamanhoAleatorio() + " " + ladoAleatorio();
+        mosquito.style.left = pos_x + "px";
+        mosquito.style.top = pos_y + "px";
+        mosquito.style.position = "absolute";
+        mosquito.id = "mosquito";
+        mosquito.onclick = function () {
+          this.remove();
+        };
+        document.body.appendChild(mosquito);
+      }
+
+      // Selecionando tamanhos aleatórios
+      function tamanhoAleatorio() {
+        var classe = Math.floor(Math.random() * 3);
+
+        switch (classe) {
+          case 0:
+            return "mosquito";
+          case 1:
+            return "mosquito2";
+          case 2:
+            return "mosquito3";
+        }
+      }
+
+      // Mudando do lado do mosquito
+      function ladoAleatorio() {
+        var classe = Math.floor(Math.random() * 2);
+
+        switch (classe) {
+          case 0:
+            return "lado1";
+          case 1:
+            return "lado2";
+        }
+      }
+
+      ajustarTamanho();
+      var gerarMosquito = setInterval(gerarMosquito, 3000);
+    </script>
+  </body>
+</html>

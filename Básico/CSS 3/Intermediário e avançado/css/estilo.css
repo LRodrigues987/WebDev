@@ -1,0 +1,51 @@
+/* seletor universal */
+*{
+
+}
+
+/* seletor de texto */
+
+h1{
+    color: red;
+}
+
+/* seletor de classo */
+
+.vermelho{
+    color: red;
+}
+
+p.vermelho{
+    color: red;
+}
+
+/* Seletor de ID */
+
+#capa{
+    color: red;
+}
+
+/* Seletor de filho  */
+/* Permite selecionar elementos dentro de outro elemento */
+li>a{
+    text-decoration: none;
+    color: red;
+    
+}
+
+/* Seletor de decendente */
+li a {
+    color grid-template-columns: ;
+    text-decoration: line-through;
+}
+
+/* Seletor irmão adjacente */
+h1+p{
+    color: rgb(0, 140, 255);
+}
+
+
+/* Seletor de irmão geral */
+/* h1~p{
+    color: yellow;
+} */

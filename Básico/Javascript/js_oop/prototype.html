@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //Um protótido é uma primeira versão de alguma coisa
+
+      //   Objeto literal
+      let Avião_1 = {
+        cor: "braco",
+        modelo: "Airbus a380",
+        levantarVoo() {
+          console, log("voou");
+        },
+      };
+
+
+
+      // Função contrutora
+      let AviãoF = function () {
+        this.cor = "Azul";
+        this.modelo = "Boeing 787";
+        this.levantarVoo = function () {
+          consle.log("Voou");
+        };
+      };
+
+    
+
+      let avião_2 = new AviãoF();
+
+      // Classe
+
+      class AviãoC {
+        constructor() {
+          this.cor = "Azul";
+          this.modelo = "Airjets";
+        }
+
+        levantarVoo() {
+          console.log(`O avião ${this.modelo} voou`);
+        }
+      }
+
+      let avião_3 = new AviãoC();
+
+      console.log(Avião_1);
+      console.log(avião_2);
+      console.log(avião_3);
+
+      // herança proto
+
+      //definindo um atributo comum para todos o objetos detro da aplicação
+      Object.prototype.attrp = "global";
+
+      let Animal = { attr1: "a" };
+      let Vertebrado = { __proto__: Animal, attr2: "b" };
+      let Ave = { __proto__: Vertebrado, attr2: "sobrepôs", attr3: "c" };
+
+      console.log(Ave.attrp);
+    </script>
+  </body>
+</html>

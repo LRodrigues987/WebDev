@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //Esse é um objeto literal
+      //   let Bicicleta = {
+      //     cor,
+      //     marcha,
+      //     aro,
+      //     pedalar() {
+      //       console.log("Pedalou");
+      //     },
+      //   };
+
+      //Essa é uma função factory
+      let BicicletaFactory = function (cor, marcha, aro) {
+        //Aqui poderá vir trataticas para alguam solicitação http
+
+        return {
+          //pode ser decladado como só o nome cor,
+          cor,
+          marcha: marcha,
+          aro: aro,
+          pedalar() {
+            console.log("Pedalou");
+          },
+        };
+      };
+
+      let bike = BicicletaFactory("verde", 18, 12);
+      console.log(bike);
+    </script>
+  </body>
+</html>

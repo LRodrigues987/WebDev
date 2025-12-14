@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- Se comunica com recursos do próprio browser -->
+    <button onclick="abrirPopUp()">Abrir janela</button>
+
+    <button onclick="fecharPopUp()">Fechar janela</button>
+
+    <script>
+      //   Objetos: window, document
+      var janela;
+      function abrirPopUp() {
+        janela = window.open("https://www.youtube.com/", "novo", "_blank");
+      }
+
+      function fecharPopUp() {
+        janela.close();
+      }
+
+      //   console.log(window.screen.availHeight);
+      //   console.log(window.screen.availWidth);
+      //   console.log(screen.colorDepth);
+
+      setTimeout(function () {
+        document.write("teste");
+      }, 1000);
+      var i = 0;
+      setInterval(() => {
+        document.write(i++, "<br>");
+      }, 1000);
+    </script>
+  </body>
+</html>

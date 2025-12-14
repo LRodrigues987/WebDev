@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title></title>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <script type="text/babel">
+      let nome = "ndy";
+
+      //usando template string
+      console.log(`olá ${nome}`);
+
+      //Sinais de crase dolar + chaves
+
+      function historia(personagem = "pipoca") {
+        document.write(`olá ${personagem}`);
+      }
+
+      história();
+
+      //Arrow function
+
+      let quadrado = (x) => {
+        return x * x;
+      };
+
+      //com um único parametro, os parenteses podem ser omitidos.
+
+      
+    </script>
+  </body>
+</html>

@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+
+    <title>Spotify fic</title>
+    <link rel="icon" href="imagens/favicon.png">
+  </head>
+
+  <style>
+    html, body, #home{
+      height: 100%;
+      overflow-x: hidden;
+    }
+    body{
+        background: url(imagens/capa.png), url(imagens/ruido.png), linear-gradient(50deg, #ff4169, #7c26f8);
+        background-attachment: fixed;
+        font-family: Helvetica,Arial , sans-serif;
+    } 
+
+    nav.navbar-transparente{
+      padding: 15px 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .navbar-light .navbar-nav .nav-link{
+      color: white;
+
+    }
+    .navbar-light .navbar-nav .nav-link:hover{
+      color: #9bf0e1;
+
+    }
+
+    .navbar-light .navbar-toggler{
+      color: white;
+      border-color: rgba(255, 255, 255, ..5);
+    }
+
+    .divisor{
+      width: 1px;
+      background: white;
+      margin: 12px 15px;
+    }
+    /* capa */
+    .capa{
+      text-align: center;
+    }
+
+    .btn-custom{
+      color: white;
+      border-radius: 500px;
+      text-transform: uppercase;
+      transition: background 0.4s, color 0.4s ;
+      padding: 10px 20px;
+    }
+
+    .btn-roxo{
+      background: #7c25f8;
+    }
+
+    .btn-roxo:hover{
+      background: #620703;
+      color: white;
+    }
+
+    .btn-branco{
+      border: 2px solid white;
+    }
+
+    .btn-branco:hover{
+      background-color: white;
+      color: black;
+    }
+
+    /* tipografia */
+    h1{
+      font-weight: 900;
+      letter-spacing: -o.05em;
+      margin-bottom: 50px;
+      color: white;
+    }
+
+    /* Media queries */
+/* // Extra small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) { 
+
+
+  .btn-custom{
+    margin: 10px 15px;
+  }
+
+ }
+
+/* // Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  h1{
+    font-size: 3em;
+  }
+  .btn-custom{
+    margin: 10px 15px;
+  }
+  }
+
+/* // Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) { 
+
+  h1{
+    font-size: 4em;
+  }
+  .btn-custom{
+    margin: 10px 15px;
+  }
+ }
+
+/* // Large devices (desktops, 992px and up) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  h1 {
+    font-size: 5em;
+  }
+  .btn-custom{
+    margin: 10px 15px;
+  }
+
+
+  }
+
+  h2{
+     font-size: 3em;
+     font-weight: 200;
+     letter-spacing: -0.04em;
+
+  }
+
+  h3{
+    font-size: 2em;
+     font-weight: 200;
+     letter-spacing: -0.04em;
+
+  }
+
+  #serviços h2 , h3{
+    color:#7c25f8; ;
+  }
+
+  #recursos h2{
+    color:white; 
+  }
+
+  #recursos h3{
+    color: #9bf0e1; 
+  }
+
+
+  /* #recursos, h2{
+    
+    font-size: 3em;
+     font-weight: 200;
+     letter-spacing: -0.04em;
+
+  } */
+
+  /* Rodapé */
+  footer {
+	background: #000;
+	padding: 50px 0px 20px 0px;
+	position: relative;
+}
+
+footer h4 {
+	color: #919496;
+	font-size: 0.8em;
+	text-transform: uppercase;
+}
+
+footer .navbar-nav a {
+	color: white;
+	font-size: 0.8em;
+}
+
+footer .navbar-nav a:hover {
+	color: #9bf0e1;
+	text-decoration: none;
+}
+
+footer ul {
+	list-style: none;
+}
+
+footer ul li{
+  float: right;
+  padding: 0 5px;
+}
+     
+
+
+/* // Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) { 
+  h1{
+    float: right;
+    font-size: 6em;
+  }
+  .btn-custom{
+    margin: 10px 15px;
+  }
+
+  
+
+
+ }
+
+/* Configurando serviços  */
+
+.caixa{
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+#serviços{
+  background: white;
+}
+
+#recursos{
+  color: white;
+}
+
+.albuns{
+  padding: 10px 0;
+}
+
+.rotacionar{
+
+  transform: rotate(30deg);
+  padding-left: 80px;
+
+}
+  
+  </style>
+  <body>
+
+
+
+    <!-- Topo do site Navbar -->
+
+    <header>
+        <nav class="navbar navbar-expand-md navbar-light bfixed-top navbar-transparente " >
+                <div class="container">
+                    <a class="navbar-brand" href="spotify.html">
+                        <img src="imagens/spotify.svg" width="142" alt=""></a>
+
+                    
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#nav-principal" >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+              
+                <div class="collapse navbar-collapse" id="nav-principal">
+                  <ul class="navbar-nav ml-auto ">
+                    <li class="nav-item">
+                      <a class="nav-link" href="#">Premium </a>
+                    </li>
+                    <li class="nav-item ">
+                        <a class="nav-link" href="#">Ajuda </a>
+                      </li>
+                      <li class="nav-item ">
+                        <a class="nav-link" href="#">Baixar </a>
+                      </li> 
+                 
+                      <li class="nav-item divisor"></li>
+                      <li class="nav-item ">
+                        <a class="nav-link" href="#">Inscrever-se</a>
+                      </li>
+                      <li class="nav-item ">
+                        <a class="nav-link" href="#">Entrar </a>
+                      </li>               
+                  </ul>
+                </div>
+            </div>
+        </nav>  
+    </header>
+    <!-- Fom do topo do site  -->
+
+    <!-- Inicio conteudo do Site -->
+    <section id="home" class="d-flex">
+      <div class="container align-self-center">
+        <div class="row">
+          <div class="col-md-12 capa">
+
+            <div id="carousel-spotify" class="carousel slide" data-ride="carousel">
+              <div class="carrousel-inner">
+
+                <div class="carousel-item active">
+                  <h1 class="">Musica para todos</h1>
+                  <a href="" class="btn btn-lg btn-custom btn-roxo">Aproveite espotify Free</a>
+                  <a href="" class="btn btn-lg btn-custom btn-branco">Obter spotify premium</a>
+                </div><!-- Item 1-->
+
+                <div class="carousel-item">
+                  <h1 class="">As melhores rádios</h1>
+                  <a href="" class="btn btn-lg btn-custom btn-branco"><i class="fas fa-music"></i> Ouça agora!</a>
+                </div> <!-- Item 2-->
+                
+  
+              </div>  <!-- Fim inner -->
+
+              <!--COntroles-->
+              <a id="carousel-spotify" class="carousel-control-prev" data-slide="prev">
+                <i class="fas fa-angle-left"></i>
+
+              </a>
+              <a id="carousel-spotify" class="carousel-control-next" data-slide="next">
+                <i class="fas fa-angle-right"></i>
+
+              </a>
+
+
+            </div> <!--Fim Carousel-->
+
+           
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="serviços" class="caixa">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="row albuns">
+              <div class="col-md-6">
+                <img src="imagens/img1.jpg" class="img-fluid d-md-block d-none">
+              </div>
+              <div class="col-md-6">
+                <img src="imagens/img2.jpg" class="img-fluid d-md-block d-none">
+              </div>
+            </div>
+            <div class="row albuns">
+              <div class="col-md-6">
+                <img src="imagens/img3.jpg" class="img-fluid d-md-block d-none">
+              </div>
+              <div class="col-md-6">
+                <img src="imagens/img4.jpg" class="img-fluid d-md-block d-none">
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            
+            <h2>O que o Spotify tem?</h2>
+
+            <h3>Músicas</h3>
+            <p>O Spotify tem milhões de músicas. Escute seus sons favoritos, descubra novas músicas e reúna seus favoritos em um só lugar.</p>
+
+            <h3>Playlists</h3>
+            <p>No Spotify você encontra uma playlist para cada momento. Todas feitas por fanáticos e especialistas da música.</p>
+
+            <h3>Novos lançamentos</h3>
+            <p>Escute os novos lançamentos de singles e álbuns da semana e veja o que está bombando no Top 50.</p>
+
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    
+    <section id="recursos" class="caixa">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+
+            <h2>Fácil</h2>
+            <h3>Buscar</h3>
+            <p>Já sabe o que quer escutar? É só procurar e apertar o play.
+            </p>
+
+            <h3>Navegar</h3>
+            <p>Veja os novos lançamentos, o que está bombando nas paradas e as melhores playlists para o seu momento.
+            </p>
+
+            <h3>Descobrir</h3>
+            <p>Curta músicas novas toda segunda-feira com uma playlist personalizada pra você. Ou relaxe e curta uma das rádios.
+            </p>
+
+          </div>
+          <div class="col-md-8">
+            <div class="row rotacionar">
+              <div class="col-md-6">
+                <img src="imagens/iphone1.png" class="img-fluid d-none d-md-block">
+              </div>
+              <div class="col-md-6">
+                <img src="imagens/iphone2.png" class="img-fluid d-none d-md-block">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Fim conteúdo do Site -->
+
+    <!-- Rodapé: -->
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-2">
+            <img src="imagens/spotify.svg" width="142">
+          </div>
+          <div class="col-md-2">
+            <h4>company</h4>
+            <ul class="navbar-nav">
+              <li><a href="">Sobre</a></li>
+              <li><a href="">Empregos</a></li>
+              <li><a href="">Imprensa</a></li>
+              <li><a href="">Novidades</a></li>
+            </ul>
+          </div>
+          <div class="col-md-2">
+            <h4>comunidades</h4>
+            <ul class="navbar-nav">
+              <li><a href="">Artistas</a></li>
+              <li><a href="">Desenvolvedores</a></li>
+              <li><a href="">Marcas</a></li>
+            </ul>
+          </div>
+          <div class="col-md-2">
+            <h4>links uteis</h4>
+            <ul class="navbar-nav">
+              <li><a href="">Ajuda</a></li>
+              <li><a href="">Presentes</a></li>
+              <li><a href="">Player da web</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <ul>
+              <li>
+                <a href=""><img src="imagens/facebook.png"></a>
+              </li>
+              <li>
+                <a href=""><img src="imagens/twitter.png"></a>
+              </li>
+              <li>
+                <a href=""><img src="imagens/instagram.png"></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: jQuery and Bootstrap Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
+    -->
+  </body>
+</html>

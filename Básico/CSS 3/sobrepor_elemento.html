@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=div , initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        /* Define qual contéudo aparece primeiro */
+        .conteudo1{
+            width: 200px;
+            height: 320px;
+            
+            border:2px solid black;
+
+            background: lightcoral;
+
+            position: absolute;
+            top:80px ;
+            left: 70px;
+
+            z-index: 2;
+
+
+        }
+        /* Também chamado de contexto de empilhamento */
+        .conteudo2{
+            width: 200px;
+            height: 320px;
+
+            border:2px solid black;
+
+            background-color: lightcyan;
+
+            position: absolute;
+            z-index: 1;
+
+        }
+    </style>
+</head>
+<body>
+    <div class="conteudo1">
+
+    </div>
+
+    <div class="conteudo2">
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays</title>
+</head>
+<body>
+
+        <div >
+            <h2>Sobre arrays</h2>
+            <div>
+                <input type="text" id="busca">
+                <button onclick="verificarArray()" type="button">Adicionar</button>
+                <button onclick="ordenarArray()" type="button">Ordenar</button>
+            </div>
+        </div>
+
+
+
+
+    
+    <script>
+                // // Array básico
+                // var lista_frutas = ["maçã", "banana", "laranja", "uva", "morango"];
+
+                //     // lista_frutas[1]='Banana'            
+                //     // lista_frutas[2]='Maça'
+
+
+                // //Arrays multidmensionais 
+
+                // var lista_coisas = [] //declaração do array
+                //     lista_coisas ['ferramentas'] = ['Martelo', 'Chaves de fenda', 'Alicate' ]
+                            
+
+                //     lista_coisas ['pessoas'] = ['Maria', 'João', 'Pedro']
+
+                // //fim declaração do array 
+
+                // //incluindo e excluindo elementos do array
+                // lista_frutas.shift() // inclui elemento no inicio do array
+                // lista_frutas.unshift('') // Inclui elemento no final do array
+                // lista_frutas.pop() //Exclui elemento do array
+
+                // //verificar na lista 
+                // if (lista_frutas.indexOf('') === -1) {
+                //     console.log('existe')
+                // }
+
+                // //ordenando números
+                // lista_numeros = Array()
+                // lista_numeros[0] = 1
+                // lista_numeros[1] = 22
+                // lista_numeros[2] = 32
+                // lista_numeros[3] = 13
+                // lista_numeros[4] = 5
+                // lista_numeros[5] = 2
+                // lista_numeros[6] = 88
+                // lista_numeros[6] = 5
+
+                // console.log( lista_numeros.sort(ordena) )
+
+
+                // // Função que ordena números 
+                // function ordena(a, b ){
+                //     return a - b 
+                // } // Fim da função ordena
+
+                // // para endender melhor essa parte retorne para :
+                // //https://www.udemy.com/course/web-completo/learn/lecture/8912208#learning-tools:~:text=Carregado%3A%204%25,1.75x
+
+
+                //-----------------------------------------------------------------------------------------------------------
+
+                var objetos = Array('Cadeira', 'Impressora', 'Garfo')
+
+               
+                
+
+                function verificarArray(){
+                    var busca = capitalizeFirstLetter(document.getElementById('busca').value).trim()
+                    
+                   
+                    
+
+                    if (busca != ""){
+                        if(objetos.indexOf(busca) !== -1){
+                             alert('objeto já contido')
+                            document.getElementById('busca').value = ""
+                                                  
+                        }else{
+                            objetos.push(busca)
+                            console.log(objetos)
+                            document.getElementById('busca').value = "" 
+              
+
+                              
+                        }
+                    }else{
+                        alert('Array vasio')
+                    }
+                    } // Fim da função checaArray
+
+                    function ordenarArray(){
+                        objetos.sort()
+                        console.log(objetos)
+                    }
+
+                    //Captalizando strings 
+                    function capitalizeFirstLetter(string) {
+                        return string.charAt(0).toUpperCase() + string.slice(1);
+                    }
+
+
+    </script>    
+</body>
+</html>

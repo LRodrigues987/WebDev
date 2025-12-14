@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title></title>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <script type="text/babel">
+      //O Let preserva o contexto de bloco onde a variável foi ddeclarada
+
+      let serie;
+
+      if (true) {
+        let serie = "lalala";
+        console.log(serie);
+      }
+
+      console.log(serie);
+
+      //Const não sofre alteração, são criadas com caracteres maiúsculs
+
+      const LUZ = 299792458;
+      let massa = 1;
+      let energia = massa * (LUZ * LUZ);
+      console.log(energia);
+    </script>
+  </body>
+</html>

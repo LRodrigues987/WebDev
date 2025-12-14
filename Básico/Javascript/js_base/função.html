@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <script>
+
+        // Função
+
+        function calcularArea(largura, comprimento) {
+            var area = largura * comprimento
+            return area
+        } //Fim calcularArea
+
+
+        // Chamada da função
+        
+        /*
+        var largura = prompt('Insira uma largura')
+        var comprimento = prompt('Insira um comprimento')
+
+        var area = calcularArea(largura, comprimento)
+
+        document.write('A area é de ' + area + ' m²')
+        */
+
+        // Funções anônimas
+
+        // var chamarFunção = function name() {
+        //     document.write("Isso é uma finção anônima")
+        // }
+
+        // chamarFunção()
+
+        // Funções de callback
+
+        function exibirArtigo(id, callbacksuceso, callbackerro) {
+            if (false) {
+                callbacksucesso(' sucesso ')
+            } else {
+                callbackerro('erro')
+            }
+            
+        } //FiM função 
+
+
+        var callbacksucesso = function ( titulo , descricao) {
+            document.write('<h1>' + titulo + '</h1>')
+            document.write('<br>')
+            document.write('<h1>' + descricao + '</h1>')
+        }
+
+        var callbackerro = function(erro){
+            document.write(' <p>  erro:' + erro + '</p>')
+        }
+
+        exibirArtigo( 1, callbacksucesso, callbackerro )
+
+
+
+
+
+
+    </script>
+</body>
+</html>

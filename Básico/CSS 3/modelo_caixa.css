@@ -1,0 +1,37 @@
+.conteudo1{
+    width: 150px;
+  
+    /* entorno do conteudo    */
+    border:  20px 16px  10px 5px solid red;
+    border-top: ;
+    border-bottom: ;
+    border-left: ;
+    border-right: ;
+
+/* Conteudo interno */
+    padding:20px 15px 10px 3px ;
+    padding-top: ;
+    padding-bottom: ;
+    padding-left: ;
+    padding-right: ;
+
+   
+/* Conteudo externo */
+    margin-top: ;
+    margin-bottom: ;
+    margin-left: ;
+    margin-right: ;
+}
+
+.conteudo2{
+    width: 500px;
+
+    color: black;
+    background: lightgray;
+
+    border: 20px solid black;
+
+    padding: 20px;
+
+    margin: 20px;
+}

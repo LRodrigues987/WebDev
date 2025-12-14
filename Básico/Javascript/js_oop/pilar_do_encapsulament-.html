@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pilar do encapsulamento</title>
+  </head>
+  <body>
+    <script>
+      class Tv {
+        //utilisa-se undeline para mostrar que o atributo não deve ser acessado diretamente/ private
+        constructor() {
+          this._canais = Array(1, 2, 3, 4, 5, 6, 7, 8);
+          this._canalAtivo = 1;
+          this._volume = 3;
+        }
+
+        //Getters e setters
+
+        //Recupera valores de atributos
+        get mostrarCanal() {
+          return console.log(this._canalAtivo);
+        }
+
+        //Altera valores de atrbutos
+        set mostrarCanal(canal) {
+          if (this._canais.indexOf(canal) !== -1) {
+            this._canalAtivo = canal;
+          }
+        }
+      }
+
+      //Testes
+      let tv = new Tv();
+      tv.mostrarCanal = 0;
+      console.log(tv._canalAtivo);
+    </script>
+  </body>
+</html>

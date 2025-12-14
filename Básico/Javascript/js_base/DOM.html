@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eventos</title>
+
+    <style>
+      .estilo1 {
+        background: white;
+      }
+
+      .estilo2 {
+        background: black;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body style="text-align: center">
+    <!-- Organizando caracteres -->
+    <div style="margin: 0 auto; width: 200px">
+      <h2>Organizando letras e números</h2>
+      <hr />
+
+      <input
+        type="text"
+        id="entrada"
+        class="nome"
+        name="nome"
+        placeholder="Entrada de caracteres"
+        onkeyup="distribuirCaracteres()"
+      />
+      <hr />
+      <label for="letras">Letras</label>
+      <input type="text" id="letras" placeholder="Letras" />
+      <hr />
+      <label for="numeros">Números</label>
+      <input type="text" id="numeros" placeholder="Números" />
+    </div>
+
+    <!-- Mudando cores -->
+    <div style="width: 300px; height: 300px; margin: 0 auto">
+      <h2>Mudando cores</h2>
+
+      <div>
+        <button type="button" onclick="alterandoCores('blue')">Azul</button>
+        <button type="button" onclick="alterandoCores('red')">Vermelho</button>
+        <button type="button" onclick="alterandoCores('green')">Verde</button>
+        <hr />
+
+        <div
+          id="cor"
+          style="width: 100ox; height: 100px; border: 1px solid black"
+        ></div>
+      </div>
+    </div>
+
+    <div
+      class=""
+      id="mensagem"
+      style="width: 300px; height: 100px; margin: 0 auto; padding-top: 10px"
+    >
+      <h1>Modificando classe</h1>
+      <div>
+        <button type="button" onclick="aplicarClasse()">Aplicar Classe</button>
+      </div>
+    </div>
+
+    <div style="width: 300px; height: 300px; margin: 0 auto">
+      <h1>CAmpo foco</h1>
+
+      <div>
+        <input
+          type="text"
+          name="foco"
+          id="foco"
+          onfocus="comFoco()"
+          onblur="semFoco()"
+        />
+      </div>
+    </div>
+
+    <script>
+      // Selecionar elementos da página
+      // getElementById
+      // getElementsByTagName
+      // getElementsByClassName
+      // getElementsByName
+
+      // console.log(document.getElementsByName('nome')); //Seleciona
+
+      // Alterando elementos
+
+      function distribuirCaracteres() {
+        // Selecionando elemento
+        var caracter = document.getElementById("entrada").value;
+        //Limpando o campo
+        document.getElementById("entrada").value = "";
+
+        caracter.trim();
+
+        switch (caracter) {
+          case "0":
+          case "1":
+          case "2":
+          case "3":
+          case "4":
+          case "5":
+          case "6":
+          case "7":
+          case "8":
+          case "9":
+            document.getElementById("numeros").value += caracter;
+            break;
+          default:
+            document.getElementById("letras").value += caracter;
+        }
+      } //fim da função
+
+      function alterandoCores(corDeFundo) {
+        document.getElementById("cor").style.background = corDeFundo;
+      }
+
+      function aplicarClasse() {
+        document.getElementById("mensagem").className = "estilo2";
+      }
+
+      function comFoco() {
+        document.getElementById("foco").style.background = "white";
+        var caracter = document.getElementById("foco").value;
+
+        if (caracter.length < 3) {
+          document.getElementById("foco").style.background = "red";
+        } else {
+          document.getElementById("foco").style.background = "green";
+        }
+      }
+
+      function semFoco() {
+        document.getElementById("foco").style.backgroundColor = "yellow";
+      }
+    </script>
+  </body>
+</html>

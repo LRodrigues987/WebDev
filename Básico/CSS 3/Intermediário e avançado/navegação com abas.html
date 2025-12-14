@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navegação com abas</title>
+
+    <style>
+        body{
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+
+            
+
+        }
+
+        ul{
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            width: 720px;
+
+        }
+
+        ul li{
+            float: left;
+            background: url(img/aba-direita.png) no-repeat top right;
+        }
+
+        li a{
+            display: block;
+            padding: 0 2em;
+            line-height: 3em;
+            text-decoration: none;
+            background: url(img/aba-esquerda.png) no-repeat top left ;
+            color: white;
+        }
+
+        ul a:hover, .selecionado {
+            color: black;
+            background: url(img/aba-direita-atual.png) no-repeat top right;            
+        }
+
+       
+
+    </style>
+</head>
+<body>
+
+
+    <ul>
+        <li class="selecionado" id="atual"><a href="Home">Home</a></li>
+        <li class=""><a href="Home">Serviços</a></li>
+        <li class=""><a href="Home">Notícias</a></li>
+        <li class=""><a href="Home"> Contatos</a></li>
+        
+    </ul>
+
+    
+</body>
+</html>
